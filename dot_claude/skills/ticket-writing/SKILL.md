@@ -17,7 +17,7 @@ Structure the description in this order, and skip a section outright if it has n
 
 **`## Background`** — optional. Include it only when there's a real "why": a constraint being worked around, a cross-team dependency, the reason an unusual approach was chosen over an obvious one. If the summary already fully explains the motivation, or the ticket is a simple, self-evident task, leave this section out entirely rather than padding it.
 
-**`## Implementation details`** — the lower-level content: exact file paths, function/type names, the mechanism to use, explicit scope boundaries, edge cases, test expectations. Written for whoever implements the ticket. This is where the research you did (see below) shows up as concrete, checkable claims.
+**`## Implementation details`** — the lower-level content: the repo(s) the work goes in (always first, see "Name the repo" below), exact file paths, function/type names, the mechanism to use, explicit scope boundaries, edge cases, test expectations. Written for whoever implements the ticket. This is where the research you did (see below) shows up as concrete, checkable claims.
 
 ## Acceptance criteria must be checkable, not prose
 
@@ -55,6 +55,16 @@ Some open questions have a technical answer you can just go find (see "Verify be
 ## Put operationally-relevant facts in the ticket, not just your notes
 
 If something you learned while researching changes how the work should be verified or rolled out, it belongs in the ticket text, not just in your own scratch reasoning. A fact like "this value is only re-read on restart, not live" or "this runs in a background job, not inline with the request" is exactly the kind of thing that determines how someone tests the change in production — write it down.
+
+## Name the repo (or repos) the work goes in
+
+Every ticket that changes code, config, prompts or docs must say which repository the change lands in, as the first line of `## Implementation details`. An agent picking the ticket up often cannot search GitLab or GitHub (its token may be denied project listing and search), so it cannot work out which repo holds the files you name. It stops, asks, and the whole ticket is blocked until someone answers. File paths alone do not identify a repo.
+
+- Give the full path or URL, not a short name: `my-group/my-subgroup/my-repo`, or its `https://gitlab.com/...` URL. Get it from the repo itself (`git remote get-url origin`, or `glab repo view`), never from memory.
+- Name the target branch only when it is not the repo's default.
+- When the work spans several repos, list each one and say which files or changes go in which. If one change must land before another, say so. Splitting the work across repos is a scope decision, so state it rather than leaving the implementer to infer it.
+- When you cannot tell which repo the work belongs in, that is a real open question for the human (see "Surface real decisions" below). Ask it before writing the ticket. Do not leave the repo out and hope the implementer finds it.
+- Before finalizing, re-read the description once as the implementer would: if every file path you cite could live in more than one repo you have not named, the ticket is incomplete.
 
 ## Always cite exact references
 
