@@ -42,4 +42,7 @@ Library
 # work-only skills (skipped on personal machines)
 .claude/skills/gitlab-mr-feedback
 .claude/skills/ticket-writing
+
+# work-only: JFrog npm token refresher (Itential registry)
+.config/npm/refresh-jfrog-token.sh
 {{ end }}
