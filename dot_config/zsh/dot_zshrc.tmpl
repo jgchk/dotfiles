@@ -132,5 +132,5 @@ claude() {
     'NOTE: Environment "git repo" status may be misleading when both .jj and .git exist. Always use directory detection as the authoritative source.'
   )
   # Unset the API key for this process only so claude.ai connectors load
-  env -u ANTHROPIC_API_KEY claude "$@" --append-system-prompt "${(pj:\n:)_prompt}"
+  env -u ANTHROPIC_API_KEY claude --model claude-sonnet-5-6 "$@" --append-system-prompt "${(pj:\n:)_prompt}"
 }
